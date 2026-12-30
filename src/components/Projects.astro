@@ -22,13 +22,13 @@ const cardCopy: Record<string, string> = {
   tally:
     "Confidence-routed invoice & PO extraction with PDF word bounding-box grounding, strict $0.05 accounting invariants, a 3-tier cascade, and a split-pane HITL review UI. Lifted live Gemini auto-approved accuracy from 75% to 100%.",
   caustica:
-    "Real-time WebGL2 GPU optical & relativistic raytracing sandbox in the browser — 380–700nm spectral dispersion, optical caustics, and Schwarzschild/Kerr black-hole gravitational lensing at 60fps.",
+    "Real-time WebGL2 GPU optical & relativistic raytracing sandbox in the browser: 380–700nm spectral dispersion, optical caustics, and Schwarzschild/Kerr black-hole gravitational lensing at 60fps.",
   clerk:
     "From-scratch invoice-reconciliation agent (zero frameworks) plus a safety-first eval: an approval guard and planted-prompt screen cut risky wrong approvals from 26% down to 0 of 31 on held-out wording.",
   recall:
     "Hybrid RAG built from scratch (bge-small embeddings + hand-rolled BM25 lifted MRR 0.89 → 0.93) plus an L4 LoRA-distilled Qwen3 1.7B matching Qwen3 4B (17/20 vs 14/20 base) at 1.7B speed.",
   redline:
-    "Local Windows writing checker (Ctrl+Alt+R) with personal style rules, local gec-t5_small grammar, and NLI meaning-flip detection — evaluated honestly against Harper and LanguageTool (0.52 F0.5 native tie, 0.74 CoNLL-14).",
+    "Local Windows writing checker (Ctrl+Alt+R) with personal style rules, local gec-t5_small grammar, and NLI meaning-flip detection, evaluated honestly against Harper and LanguageTool (0.52 F0.5 native tie, 0.74 CoNLL-14).",
   mindwatch:
     "Reads every save in my 3,075-item mymind archive, scores it against my goals, watches the best videos, and evaluates itself on blind stratified hand labels: 64% → 80% agreement at 99% precision.",
 };
@@ -359,7 +359,7 @@ const cardCopy: Record<string, string> = {
               .map(
                 (l) => `
               <li class="flex gap-3 text-sm text-ink-2 leading-relaxed">
-                <span class="text-ink-3 shrink-0">—</span>
+                <span class="text-ink-3 shrink-0">·</span>
                 <span>${esc(l)}</span>
               </li>
             `

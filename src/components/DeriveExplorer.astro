@@ -128,7 +128,7 @@ import deriveDemos from "../data/deriveDemos.json";
     tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === idx)));
 
     if (promptEl) promptEl.textContent = `N:${demo.numbers.join(",")} T:${demo.target}`;
-    if (oracleEl) oracleEl.textContent = demo.oracle || "—";
+    if (oracleEl) oracleEl.textContent = demo.oracle || "n/a";
     if (noteEl) noteEl.textContent = demo.note || "";
 
     gridEl.innerHTML = demo.outputs
@@ -165,7 +165,7 @@ import deriveDemos from "../data/deriveDemos.json";
             </div>
 
             <div class="pt-2.5 border-t border-white/10 flex items-baseline justify-between gap-2 font-mono text-xs sm:text-sm">
-              <span class="text-gray-200 truncate">&lt;answer&gt; ${esc(o.answer || "—")}</span>
+              <span class="text-gray-200 truncate">&lt;answer&gt; ${esc(o.answer || "none")}</span>
               <span class="${statusColor} shrink-0 font-medium">${esc(evalStr)}</span>
             </div>
 

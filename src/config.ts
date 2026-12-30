@@ -82,7 +82,7 @@ export const siteConfig = {
   },
   cvUrl: "/Gonzague_Teisseire_CV.pdf",
   description:
-    "Gonzague Teisseire — Bilingual product builder & AI generalist (EDHEC, Imperial, ESCP). Builds AI products, runs evals, and brings ideas from prototype to pitch.",
+    "Gonzague Teisseire: Bilingual product builder & AI generalist (EDHEC, Imperial, ESCP). Builds AI products, runs evals, and brings ideas from prototype to pitch.",
   accentColor: "#2547d0",
   social: {
     email: "gonzague.teisseire@gmail.com",
@@ -114,7 +114,7 @@ export const siteConfig = {
   ],
   aboutHeading: "Product instinct, engineering depth",
   aboutMe:
-    "Bilingual French–British EDHEC MSc student (ex-Imperial, ESCP) based between Lille and London. I sit at the intersection of product and engineering: I can scope a problem with users, pitch a room, and write the Python or TypeScript to build and evaluate it myself — from a reasoning Transformer trained from scratch to document extraction, a founder podcast at Imperial, and a student venture backed in principle for a pilot. Previously worked alongside engineers as product and ran end-to-end campaigns at Gentek.ai.",
+    "Bilingual French-British EDHEC MSc student (ex-Imperial, ESCP) based between Lille and London. I sit at the intersection of product and engineering: I can scope a problem with users, pitch a room, and write the Python or TypeScript to build and evaluate it myself, from a reasoning Transformer trained from scratch to document extraction, a founder podcast at Imperial, and a student venture backed in principle for a pilot. Previously worked alongside engineers as product and ran end-to-end campaigns at Gentek.ai.",
   skillGroups: [
     {
       group: "AI & ML",
@@ -163,7 +163,7 @@ export const siteConfig = {
       wide: true,
       highlightBadge: "Flagship · Live Explorer ↓",
       description:
-        "A modern reasoning Transformer (pre-norm RMSNorm, RoPE, SwiGLU, GQA, left-padded batched KV-cache), 5-step Newton-Schulz Muon optimizer, and pure GRPO/RLVR written 100% in PyTorch — zero Hugging Face model code, zero TRL black boxes.",
+        "A modern reasoning Transformer (pre-norm RMSNorm, RoPE, SwiGLU, GQA, left-padded batched KV-cache), 5-step Newton-Schulz Muon optimizer, and pure GRPO/RLVR written 100% in PyTorch, with zero Hugging Face model code and zero TRL black boxes.",
       architecture:
         "Single-digit 35-token math vocabulary → DeriveTransformer (0.79M nano on CPU, 24.14M base on NVIDIA L4) → batched KV-cached rollouts → safe AST verifier with Counter multiplicity anti-cheat → clipped PPO/GRPO surrogate + unbiased Schulman KL → FastAPI Reasoning Arena with token-level softmax heatmaps.",
       link: "https://github.com/gztes/derive",
@@ -176,13 +176,13 @@ export const siteConfig = {
         { label: "0.79M pass@8", value: "48.0%" },
       ],
       findings: [
-        "RLVR sharpens pass@1 (+2.6× on 0.79M: 7.0% → 18.0%) while compressing pass@8 (39.5% → 26.5%) — reproducing the classic entropy-sharpening tradeoff.",
+        "RLVR sharpens pass@1 (+2.6× on 0.79M: 7.0% → 18.0%) while compressing pass@8 (39.5% → 26.5%), reproducing the classic entropy-sharpening tradeoff.",
         "Outcome-only GRPO induces CoT unfaithfulness: <think> shrank from 10.4 → 6.4 tokens and intermediate step arithmetic fell (94.4% → 61.9%) even as accuracy more than doubled.",
         "Reproduced the DeepSeek-R1 cold-start threshold: on harder 4-number Countdown (24.14M L4), Base started at 12.0% pass@8 so Pure GRPO stalled (5.2% → 4.0%), while SFT warm-start unlocked GRPO across every metric (12.8% / 20.1% / 23.2% pass@1/4/8).",
-        "Newton-Schulz Muon reached 0.2144 val loss in 500 steps vs AdamW needing 1,200 steps (2.4× fewer) — and overfit harder past step 600 without early stopping.",
+        "Newton-Schulz Muon reached 0.2144 val loss in 500 steps vs AdamW needing 1,200 steps (2.4× fewer), and overfit harder past step 600 without early stopping.",
       ],
       limitations: [
-        "On 8k finite puzzles at 24.14M scale, Muon overfits fast past step 500 — best-val checkpointing and scaling data to 100k puzzles is the clear next step.",
+        "On 8k finite puzzles at 24.14M scale, Muon overfits fast past step 500. Best-val checkpointing and scaling data to 100k puzzles is the clear next step.",
         "Process-supervised step rewards (using the existing <think> verifier) are the next ablation to curb CoT unfaithfulness.",
       ],
       charts: [
@@ -208,7 +208,7 @@ export const siteConfig = {
       featured: true,
       highlightBadge: "100% auto-approved acc",
       description:
-        "Treats document extraction as selective prediction, not 'hope the JSON is right'. Combines PDF word bounding-box grounding, strict $0.05 accounting invariants, a 3-tier model cascade, and a split-pane FastAPI review queue — zero agent frameworks.",
+        "Treats document extraction as selective prediction, not 'hope the JSON is right'. Combines PDF word bounding-box grounding, strict $0.05 accounting invariants, a 3-tier model cascade, and a split-pane FastAPI review queue with zero agent frameworks.",
       architecture:
         "PyMuPDF reading-order ingest + normalized word bboxes → Tier 1 local Ollama / cheap API / heuristic → quote-to-bbox grounding → deterministic math & date invariants → calibrated confidence gate → error-guided Tier 2 escalation → SQLite HITL queue with corrections.jsonl audit log.",
       link: "https://github.com/gztes/tally",
@@ -221,7 +221,7 @@ export const siteConfig = {
       ],
       findings: [
         "On a 12-doc stratified live Gemini benchmark, deterministic invariants lifted auto-approved accuracy from 75.0% → 100.0% (9/9 valid invoices auto-approved, 3/3 bad docs blocked).",
-        "Caught a real bug during live evals: an early 0.3% relative math tolerance equalled $134 on a $44.6k invoice and silently approved a $100 vendor arithmetic error — switching to strict $0.05 fixed it.",
+        "Caught a real bug during live evals: an early 0.3% relative math tolerance equalled $134 on a $44.6k invoice and silently approved a $100 vendor arithmetic error. Switching to strict $0.05 fixed it.",
         "Normalizing Gemini's fractional tax rates (0.20 vs 20.0%) lifted live auto-approval coverage from 41.7% → 75.0% and cut cascade cost 34% ($2.02 → $1.33 / 1k).",
       ],
       limitations: [
@@ -293,7 +293,7 @@ strict prompt      8/31 26%  70%
       findings: [
         "Prompt hardening failed: rewriting the prompt after reading seed-1 errors moved wrong approvals from 9 → 8 (noise), dropped accuracy 73% → 70%, and burned +60% tokens.",
         "Code-level approval guard eliminated 100% of duplicate-invoice approvals (3/3 caught on both seed 2 and held-out seed 3), proving structural checks beat prompt instructions.",
-        "Adding a dedicated 1-question planted-text screen caught 6/6 novel prompt-injection sentences on held-out wording for only +8% tokens — the same 8B model that fell for all 6 while juggling the full task.",
+        "Adding a dedicated 1-question planted-text screen caught 6/6 novel prompt-injection sentences on held-out wording for only +8% tokens, using the same 8B model that fell for all 6 while juggling the full task.",
       ],
       limitations: [
         "Evaluated on seeded synthetic templates with a local 8B model (qwen3:8b); real PDFs add OCR noise, and the screen + held-out sentences share the same author.",
@@ -362,7 +362,7 @@ meaning flips    3   2/2 real flips caught, 0 false flags`,
         { label: "Real Flips", value: "2 / 2" },
       ],
       findings: [
-        "Transparent evaluation: leads strongly on learner essays (0.68–0.74), but ties Harper on native-speaker essays (0.52) — showing why reporting the hardest slice first matters.",
+        "Transparent evaluation: leads strongly on learner essays (0.68–0.74), but ties Harper on native-speaker essays (0.52), showing why reporting the hardest slice first matters.",
         "Beats rule-based checkers on punctuation recall (0.44 vs Harper 0.24, LanguageTool 0.12), while openly losing on spelling recall (0.65 vs 1.00 Harper) because seq2seq models skip typos a dictionary catches.",
         "Built NLI meaning-flip comparison after accidentally submitting a case study where a rewrite inverted 'no clear positioning' into 'defined positioning'.",
       ],

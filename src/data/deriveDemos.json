@@ -713,7 +713,7 @@
       }
     ],
     "tag": "Unfaithful CoT",
-    "note": "Outcome-only GRPO compresses <think> and slips on intermediate math \u2014 yet still lands the exact answer."
+    "note": "Outcome-only GRPO compresses <think> and slips on intermediate math, yet still lands the exact answer."
   },
   {
     "numbers": [
