@@ -1,0 +1,139 @@
+---
+import ProjectVisual from "./ProjectVisual.astro";
+
+const initiatives = [
+  {
+    id: "entrepreneurship-bites",
+    name: "Entrepreneurship Bites",
+    role: "Co-founder, host & producer · Imperial College London",
+    date: "2025 – 2026",
+    image: "/img/entrepreneurship-bites.jpg",
+    imageAlt: "Gonzague Teisseire hosting an Entrepreneurship Bites podcast episode in the studio",
+    imagePos: "object-[center_20%]",
+    description:
+      "Co-founded Imperial's founder interview podcast from scratch — cold outreach, booking, recording, editing, and publishing 6+ conversations with serial entrepreneurs before handing it over to the next cohort.",
+    tags: ["Podcast", "Founder outreach", "Storytelling"],
+    links: [
+      {
+        label: "Apple Podcasts",
+        href: "https://podcasts.apple.com/gb/podcast/entrepreneurship-bites-podcast/id1883505516",
+      },
+      {
+        label: "Ep 2 · Wholesum",
+        href: "https://youtu.be/UmTGm4ijA5k",
+      },
+      {
+        label: "Ria Mehta",
+        href: "https://youtu.be/xfkxPOFQ9tg",
+      },
+    ],
+  },
+  {
+    id: "unibridge",
+    name: "UniBridge",
+    role: "Student venture · Institutional & product lead",
+    date: "2026",
+    image: "/img/unibridge.jpg",
+    imageAlt: "UniBridge start-up pitch deck cover slide — See the real UK university life",
+    imagePos: "object-center",
+    description:
+      "Student venture designing curated UK university immersion stays for high school students from East Asia. Led positioning and university outreach at Imperial, earning in-principle support from Imperial College Business School for a pilot.",
+    tags: ["0→1 Venture", "Stakeholder buy-in", "Cross-cultural"],
+    links: [],
+  },
+  {
+    id: "loop",
+    name: "Loop",
+    role: "Top-3 Finalist · EDHEC Sustainability Challenge",
+    date: "Sept 2026",
+    image: "/img/loop-pitch.jpg",
+    imageAlt: "Gonzague Teisseire pitching Loop on stage at the EDHEC auditorium with the Loop deck on both side screens",
+    imagePos: "object-center",
+    description:
+      "Team competition finalist (top 3): built the digital wardrobe app prototype, launch website, and promotional film, and delivered the final auditorium pitch to the jury.",
+    tags: ["Product prototype", "Launch film", "Stage pitch"],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/gztes/loop",
+      },
+    ],
+  },
+];
+---
+
+<section id="ventures" class="px-6 sm:px-12 md:px-16 lg:px-24 py-20 md:py-28 border-t border-line">
+  <div class="max-w-3xl reveal">
+    <p class="font-mono text-sm accent">Beyond GitHub</p>
+    <h2 class="mt-2 text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-ink">
+      Ventures, podcast &amp; pitching
+    </h2>
+    <p class="mt-4 text-lg text-ink-2 leading-relaxed">
+      Building software is half the work. The other half is talking to people, pitching a room,
+      and getting stakeholders to care.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
+    {
+      initiatives.map((item) => (
+        <article
+          id={item.id}
+          class="group flex flex-col rounded-3xl border border-line bg-[var(--surface)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-900/10 dark:hover:shadow-black/50 hover:border-[var(--border-strong)] reveal"
+        >
+          {item.image ? (
+            <div class="h-44 sm:h-48 overflow-hidden bg-gray-950 shrink-0">
+              <img
+                src={item.image}
+                alt={item.imageAlt ?? item.name}
+                decoding="async"
+                class={`w-full h-full object-cover ${item.imagePos ?? "object-center"} transition-transform duration-500 group-hover:scale-[1.04]`}
+              />
+            </div>
+          ) : (
+            <div class="shrink-0 overflow-hidden">
+              <ProjectVisual id={item.id} compact={true} />
+            </div>
+          )}
+
+          <div class="p-6 flex flex-col gap-3 flex-1">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-xl font-semibold text-ink">{item.name}</h3>
+                <span class="font-mono text-xs text-ink-3 shrink-0">{item.date}</span>
+              </div>
+              <p class="mt-0.5 text-sm accent">{item.role}</p>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-ink-2 leading-relaxed">
+              {item.description}
+            </p>
+
+            {item.links.length > 0 && (
+              <div class="flex flex-wrap gap-2 pt-1">
+                {item.links.map((lnk) => (
+                  <a
+                    href={lnk.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-strong)] text-ink hover:border-[var(--ink)] transition-colors"
+                  >
+                    {lnk.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div class="mt-auto pt-2 flex flex-wrap gap-1.5">
+              {item.tags.map((t) => (
+                <span class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] text-ink-2 text-xs font-medium">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,23 +1,77 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --pill-bg: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --accent: #2547d0;
+  --accent-hover: #1d39b8;
+}
+
+html.dark {
+  --bg: #0a0a0c;
+  --bg-subtle: #111114;
+  --surface: #141418;
+  --surface-2: #1c1c22;
+  --header-bg: rgba(10, 10, 12, 0.94);
+  --pill-bg: rgba(20, 20, 24, 0.96);
+  --ink: #f4f4f6;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent: #5274ff;
+  --accent-hover: #6b89ff;
+  color-scheme: dark;
+}
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
 .font-mono {
-  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-family: "Geist Mono", ui-monospace, monospace;
 }
 
 .accent { color: var(--accent); }
 .accent-bg { background-color: var(--accent); }
+.accent-bg:hover { background-color: var(--accent-hover); }
+.text-ink { color: var(--ink); }
+.text-ink-2 { color: var(--ink-2); }
+.text-ink-3 { color: var(--ink-3); }
+.border-line { border-color: var(--border); }
 
-/* Scroll reveal: only hides content once JS has confirmed it can reveal it again. */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal: only hides content once JS confirms observer support */
 .js-reveal .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -28,6 +82,52 @@ body {
   transform: none;
 }
 
+.code-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+
+/* Clean centered project deep-dive modal */
+dialog.project-modal {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(54rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.project-modal::backdrop {
+  background: rgba(9, 11, 18, 0.62);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.18s ease-out;
+}
+
+dialog.project-modal[open] .modal-sheet {
+  animation: modal-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  dialog.project-modal::backdrop,
+  dialog.project-modal[open] .modal-sheet { animation: none; }
 }

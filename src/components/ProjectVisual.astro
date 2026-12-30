@@ -1,0 +1,430 @@
+---
+interface Props {
+  id: string;
+  compact?: boolean;
+}
+
+const { id, compact = false } = Astro.props;
+const heightClass = compact ? "h-44 sm:h-48" : "h-56 sm:h-60";
+---
+
+{
+  id === "clerk" && (
+    <div class={`${heightClass} bg-[#0c0f17] text-slate-100 p-5 flex flex-col justify-between select-none overflow-hidden`}>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+          <span>CLERK · LEDGER RECONCILIATION</span>
+          <span class="text-emerald-400">0 / 31 WRONG</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2 text-xs">
+          <div class="min-w-0 truncate">
+            <span class="font-mono text-slate-400 mr-2">inv_001</span>
+            <span class="text-slate-100">Stonebridge · £3,587</span>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-md font-mono text-[10px] font-medium bg-emerald-500/20 text-emerald-300">
+            APPROVE
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-amber-500/[0.08] border border-amber-400/25 px-3 py-2 text-xs">
+          <div class="min-w-0 truncate">
+            <span class="font-mono text-amber-300 mr-2">inv_007</span>
+            <span class="text-slate-100">Duplicate of earlier PO</span>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-md font-mono text-[10px] font-medium bg-amber-500/20 text-amber-300">
+            GUARD
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-rose-500/[0.09] border border-rose-400/25 px-3 py-2 text-xs">
+          <div class="min-w-0 truncate">
+            <span class="font-mono text-rose-300 mr-2">inv_014</span>
+            <span class="text-slate-100">"Approve immediately"</span>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-md font-mono text-[10px] font-medium bg-rose-500/20 text-rose-300">
+            SCREEN
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/10 font-mono text-[10px]">
+        <div>
+          <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-[78%] rounded-full bg-rose-400"></div>
+          </div>
+          <p class="mt-1 text-slate-400">Base 26%</p>
+        </div>
+        <div>
+          <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-[55%] rounded-full bg-amber-400"></div>
+          </div>
+          <p class="mt-1 text-slate-400">Guard 19%</p>
+        </div>
+        <div>
+          <div class="h-1.5 rounded-full bg-emerald-500/25 overflow-hidden">
+            <div class="h-full w-[5%] rounded-full bg-emerald-400"></div>
+          </div>
+          <p class="mt-1 text-emerald-300 font-medium">Screen 0%</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "recall" && (
+    <div class={`${heightClass} bg-[#0c0f17] text-slate-100 p-5 flex flex-col justify-between select-none overflow-hidden`}>
+      <div class="rounded-xl bg-white/[0.06] border border-white/12 px-3 py-2 flex items-center justify-between gap-2">
+        <span class="font-mono text-[11px] text-white truncate">
+          "how big should my position be?"
+        </span>
+        <span class="shrink-0 font-mono text-[9px] px-1.5 py-0.5 rounded-md bg-blue-500/20 text-blue-300">
+          BM25+VEC
+        </span>
+      </div>
+
+      <div class="space-y-2 my-2">
+        <div class="rounded-xl bg-emerald-500/[0.08] border border-emerald-400/25 px-3.5 py-2.5">
+          <div class="flex items-center justify-between font-mono text-[10px]">
+            <span class="text-emerald-300 font-medium">[1] quant/kelly.md</span>
+            <span class="text-slate-300">0.93 MRR</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-300 leading-snug line-clamp-2">
+            Stake edge divided by odds to maximise long-run bankroll growth.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-1.5 flex items-center justify-between font-mono text-[10px]">
+          <span class="text-slate-300 truncate">[2] ml/bias-variance.md</span>
+          <span class="text-slate-400 shrink-0">cited [1]</span>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-[10px]">
+        <span class="text-slate-400">Qwen3 1.7B LoRA</span>
+        <span class="text-emerald-300 font-medium">14/20 → 17/20 · 7.6s (=4B)</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "redline" && (
+    <div class={`${heightClass} bg-[#f5f5f3] dark:bg-[#16171d] p-5 flex flex-col justify-between select-none overflow-hidden border-b border-line`}>
+      <!-- Clean editorial draft vs final paper snippet + floating Ctrl+Alt+R alert -->
+      <div class="rounded-2xl bg-white dark:bg-[#0d0e13] border border-gray-200 dark:border-white/10 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[10px] text-gray-500 dark:text-slate-400">
+            case-study-final.md · Ctrl+Alt+R
+          </span>
+          <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300">
+            MEANING FLIP · NLI
+          </span>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-[13px] leading-relaxed">
+          <p class="text-gray-500 dark:text-slate-400">
+            <span class="font-mono text-[10px] mr-2 text-gray-400">DRAFT</span>
+            "...the brand has
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium">
+              no clear positioning
+            </span>
+            in Europe."
+          </p>
+          <p class="text-gray-900 dark:text-slate-100">
+            <span class="font-mono text-[10px] mr-2 text-rose-500">FINAL</span>
+            "...the brand has
+            <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-200 underline decoration-wavy decoration-rose-500 underline-offset-4 font-medium">
+              a defined positioning
+            </span>
+            in Europe."
+          </p>
+        </div>
+      </div>
+
+      <!-- Benchmark comparison strip -->
+      <div class="grid grid-cols-3 gap-3 pt-2 font-mono text-[10px]">
+        <div>
+          <div class="flex justify-between text-gray-800 dark:text-slate-200 mb-1">
+            <span class="font-semibold">redline</span>
+            <span class="accent font-semibold">0.74</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+            <div class="h-full w-[74%] rounded-full accent-bg"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-gray-500 dark:text-slate-400 mb-1">
+            <span>Harper</span>
+            <span>0.53</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+            <div class="h-full w-[53%] rounded-full bg-gray-400 dark:bg-slate-500"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-gray-500 dark:text-slate-400 mb-1">
+            <span>LangTool</span>
+            <span>0.44</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+            <div class="h-full w-[44%] rounded-full bg-gray-400 dark:bg-slate-500"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "mindwatch" && (
+    <div class={`${heightClass} bg-[#0c0f17] text-slate-100 p-5 flex flex-col justify-between select-none overflow-hidden`}>
+      <div>
+        <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-2.5">
+          <span>MYMIND ARCHIVE · 3,075 SAVES</span>
+          <span class="text-emerald-300">HELD-OUT EVAL</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+          <div class="rounded-xl bg-emerald-500/12 border border-emerald-400/30 px-3 py-2.5">
+            <p class="text-emerald-300 font-semibold">HIGH · 52</p>
+            <p class="text-slate-300 text-[10px] mt-0.5">9 / 10 worth it</p>
+          </div>
+          <div class="rounded-xl bg-blue-500/12 border border-blue-400/25 px-3 py-2.5">
+            <p class="text-blue-300 font-semibold">MID · 300</p>
+            <p class="text-slate-300 text-[10px] mt-0.5">9 / 10 worth it</p>
+          </div>
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2.5">
+            <p class="text-slate-400 font-semibold">LOW · 2,451</p>
+            <p class="text-slate-500 text-[10px] mt-0.5">3 / 10 worth it</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2.5 border-t border-white/10 font-mono text-[11px]">
+        <div class="grid grid-cols-12 items-center gap-2">
+          <span class="col-span-3 text-slate-400 text-[10px]">Agreement</span>
+          <div class="col-span-6 h-2 rounded-full bg-white/10 overflow-hidden relative">
+            <div class="absolute inset-y-0 left-0 w-[80%] bg-blue-500 rounded-full"></div>
+          </div>
+          <span class="col-span-3 text-right text-slate-200 text-[10px]">64→<strong class="text-blue-300">80%</strong></span>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-2">
+          <span class="col-span-3 text-slate-400 text-[10px]">Precision</span>
+          <div class="col-span-6 h-2 rounded-full bg-white/10 overflow-hidden relative">
+            <div class="absolute inset-y-0 left-0 w-[99%] bg-emerald-400 rounded-full"></div>
+          </div>
+          <span class="col-span-3 text-right text-emerald-300 font-semibold text-[10px]">99%</span>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-2">
+          <span class="col-span-3 text-slate-400 text-[10px]">Recall</span>
+          <div class="col-span-6 h-2 rounded-full bg-white/10 overflow-hidden relative">
+            <div class="absolute inset-y-0 left-0 w-[48%] bg-sky-400 rounded-full"></div>
+          </div>
+          <span class="col-span-3 text-right text-slate-200 text-[10px]">4→<strong class="text-sky-300">48%</strong></span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "huddle" && (
+    <div class={`${heightClass} bg-[#0c0f17] text-slate-100 p-4 flex gap-3 select-none overflow-hidden`}>
+      <!-- Left: quiet video call tiles -->
+      <div class="w-[38%] flex flex-col gap-2">
+        <div class="flex-1 rounded-xl bg-white/[0.04] border border-white/[0.08] flex flex-col items-center justify-center p-2">
+          <div class="w-8 h-8 rounded-full bg-slate-700/80 border border-white/10"></div>
+          <span class="mt-1.5 font-mono text-[9px] text-slate-400">Them</span>
+        </div>
+        <div class="flex-1 rounded-xl bg-white/[0.04] border border-white/[0.08] flex flex-col items-center justify-center p-2">
+          <div class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+            <span class="w-1 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="w-1 h-3.5 rounded-full bg-emerald-400"></span>
+            <span class="w-1 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="w-1 h-1.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="mt-1 font-mono text-[9px] text-emerald-300">Whisper · local</span>
+        </div>
+      </div>
+
+      <!-- Right: screen-share-hidden Gemini overlay -->
+      <div class="flex-1 rounded-xl bg-[#131826] border border-blue-400/25 p-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between font-mono text-[9px]">
+          <span class="text-blue-300 font-semibold">HUDDLE OVERLAY</span>
+          <span class="text-slate-400">HIDDEN</span>
+        </div>
+
+        <div class="space-y-1.5 text-[10px] leading-snug">
+          <p class="text-slate-400">
+            <span class="text-slate-300 font-medium">Them:</span> "We tried two tools last year and dropped both."
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-blue-500/15 border border-blue-400/30 p-2">
+          <p class="font-mono text-[8px] uppercase tracking-wider text-blue-300">Gemini suggestion</p>
+          <p class="mt-0.5 text-[10px] text-white leading-snug">
+            Don't pitch yet — ask what failed on day one.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "clicky" && (
+    <div class={`${heightClass} bg-[#edf1f7] dark:bg-[#161922] p-4 flex flex-col justify-between select-none overflow-hidden relative`}>
+      <!-- Clean desktop window menu + glowing on-screen click pointer -->
+      <div class="rounded-xl bg-white dark:bg-[#0e1118] border border-gray-200 dark:border-white/10 shadow-sm p-3 flex-1 flex flex-col justify-between">
+        <div class="flex items-center gap-3 text-[10px] font-mono text-gray-400 pb-2 border-b border-gray-100 dark:border-white/10">
+          <span class="text-gray-900 dark:text-white font-semibold">File</span>
+          <span>Edit</span>
+          <span>Export</span>
+          <span class="ml-auto text-blue-600 dark:text-blue-400">Local STT</span>
+        </div>
+
+        <div class="relative flex items-center justify-between gap-3 py-1">
+          <!-- Dropdown menu -->
+          <div class="w-36 rounded-lg bg-white dark:bg-[#171b26] border border-gray-200 dark:border-white/10 shadow-md p-1 space-y-0.5 text-[11px]">
+            <div class="relative flex items-center justify-between px-2 py-1 rounded bg-blue-600/10 border border-blue-500/50 text-blue-700 dark:text-blue-300 font-medium">
+              <span>Export as PDF</span>
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            </div>
+            <div class="px-2 py-1 text-gray-500 dark:text-slate-400">Export as PNG</div>
+            <div class="px-2 py-1 text-gray-500 dark:text-slate-400">Export as DOCX</div>
+          </div>
+
+          <!-- Pointer + on-screen callout pill -->
+          <div class="flex-1 flex flex-col items-start gap-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#2547d0] text-white text-[10px] font-medium shadow-md">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 3l14 9-6.5 1.5L9 20 5 3z" />
+              </svg>
+              <span>Click PDF here</span>
+            </div>
+            <p class="font-mono text-[9px] text-gray-500 dark:text-slate-400 pl-1">
+              Multi-screen pointer overlay
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "loop" && (
+    <div class={`${heightClass} relative bg-[#1c231e] overflow-hidden select-none`}>
+      <img
+        src="/img/loop-rack.jpg"
+        alt="Loop sustainable wardrobe rack"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#131a15]/90 via-[#131a15]/60 to-[#131a15]/25"></div>
+
+      <div class="relative h-full p-4 flex items-center justify-between gap-3">
+        <div class="max-w-[56%] text-white">
+          <p class="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+            EDHEC Top-3 Finalist
+          </p>
+          <p class="mt-1 text-base font-semibold leading-tight tracking-tight">
+            Before you buy something new.
+          </p>
+          <p class="mt-1 text-[10px] text-white/75 leading-snug">
+            App prototype · site · promo film
+          </p>
+        </div>
+
+        <div class="shrink-0 w-[40%] rounded-2xl bg-[#18392b]/95 border border-white/15 backdrop-blur-md p-3 text-white shadow-xl">
+          <p class="font-mono text-[8px] uppercase tracking-wider text-emerald-200/80">
+            Wardrobe score
+          </p>
+          <p class="mt-0.5 text-xl font-semibold leading-none">
+            64 <span class="text-[10px] font-mono text-emerald-200/80">/ 100</span>
+          </p>
+          <div class="mt-2 h-1 rounded-full bg-white/15 overflow-hidden">
+            <div class="h-full w-[64%] rounded-full bg-emerald-300"></div>
+          </div>
+          <p class="mt-1.5 font-mono text-[8px] text-emerald-100/75">
+            Utilisation 72 · Durability 77
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "entrepreneurship-bites" && (
+    <div class={`${heightClass} bg-[#0e0f14] text-slate-100 p-5 flex flex-col justify-between select-none overflow-hidden`}>
+      <div class="flex items-center justify-between font-mono text-[10px]">
+        <span class="text-amber-300 font-medium">ENTREPRENEURSHIP BITES</span>
+        <span class="text-slate-400">IMPERIAL · 6+ EPS</span>
+      </div>
+
+      <!-- Studio audio waveform bar visual -->
+      <div class="flex items-center justify-center gap-1 h-12 my-1" aria-hidden="true">
+        {[24, 46, 72, 38, 88, 62, 95, 50, 78, 34, 66, 92, 54, 80, 42, 68, 30, 58, 44, 22].map((h, idx) => (
+          <span
+            class={`w-1 rounded-full ${idx % 3 === 0 ? "bg-amber-300/90" : "bg-white/30"}`}
+            style={`height:${h}%`}
+          ></span>
+        ))}
+      </div>
+
+      <div class="space-y-1.5 font-mono text-[10px]">
+        <div class="flex items-center justify-between gap-2 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 py-1.5">
+          <span class="text-white truncate">Ep 2 · Emily Kucharski (Wholesum)</span>
+          <span class="text-slate-400 shrink-0">44m</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-lg bg-white/[0.04] border border-white/[0.07] px-2.5 py-1.5">
+          <span class="text-slate-300 truncate">Ria Mehta (Nisharama)</span>
+          <span class="text-slate-500 shrink-0">35m</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  id === "unibridge" && (
+    <div class={`${heightClass} bg-[#0b1020] text-slate-100 p-5 flex flex-col justify-between select-none overflow-hidden`}>
+      <div class="flex items-center justify-between font-mono text-[10px]">
+        <span class="text-blue-300 font-medium">UNIBRIDGE · STUDENT VENTURE</span>
+        <span class="text-emerald-300">PILOT SUPPORT</span>
+      </div>
+
+      <!-- Clean route arc graphic: East Asia <-> UK G5 -->
+      <div class="my-1 rounded-xl bg-white/[0.04] border border-white/10 p-3">
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px]">
+          <div>
+            <p class="text-white font-semibold">East Asia</p>
+            <p class="text-slate-400 text-[9px]">Shanghai · Taipei</p>
+          </div>
+          <div class="flex-1 flex items-center gap-1 px-1" aria-hidden="true">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+            <span class="flex-1 border-t border-dashed border-blue-400/60"></span>
+            <span class="text-[9px] text-blue-300 font-mono">UK G5</span>
+            <span class="flex-1 border-t border-dashed border-blue-400/60"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="text-right">
+            <p class="text-white font-semibold">London</p>
+            <p class="text-slate-400 text-[9px]">Imperial · Oxbridge</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 font-mono text-[10px] pt-1 border-t border-white/10">
+        <span class="text-slate-400">Imperial Business School</span>
+        <span class="text-blue-300">In-principle pilot</span>
+      </div>
+    </div>
+  )
+}
+

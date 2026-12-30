@@ -1,9 +1,37 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, type ProjectItem } from "../config";
+import ProjectVisual from "./ProjectVisual.astro";
+
 const projects = siteConfig.projects ?? [];
+const secondary = (siteConfig.secondaryProjects ?? []).filter((p) => p.id !== "loop");
+const allProjects: ProjectItem[] = [...projects, ...secondary];
 const filters = ["All", ...new Set(projects.flatMap((p) => p.category ?? []))];
-// bento: the lead project takes the wide slot, the rest fill a row of three
-const span = (i: number) => (i === 0 ? "md:col-span-2" : "md:col-span-1");
+
+// Balanced 6-column bento:
+// Row 1: derive (3) + tally (3)
+// Row 2: CAUSTICA (2) + clerk (2) + recall (2)
+// Row 3: redline (3) + mindwatch (3)
+const defaultSpan = (i: number) => {
+  if (i === 0 || i === 1 || i === 5 || i === 6) return "lg:col-span-3";
+  return "lg:col-span-2";
+};
+
+const cardCopy: Record<string, string> = {
+  derive:
+    "Reasoning Transformer (RMSNorm, RoPE, SwiGLU, GQA, KV-cache), Newton-Schulz Muon, and pure GRPO/RLVR written 100% from scratch in PyTorch. Muon converged 2.4× faster than AdamW on an NVIDIA L4; SFT+GRPO hit 48.0% pass@8 on 0.79M.",
+  tally:
+    "Confidence-routed invoice & PO extraction with PDF word bounding-box grounding, strict $0.05 accounting invariants, a 3-tier cascade, and a split-pane HITL review UI. Lifted live Gemini auto-approved accuracy from 75% to 100%.",
+  caustica:
+    "Real-time WebGL2 GPU optical & relativistic raytracing sandbox in the browser — 380–700nm spectral dispersion, optical caustics, and Schwarzschild/Kerr black-hole gravitational lensing at 60fps.",
+  clerk:
+    "From-scratch invoice-reconciliation agent (zero frameworks) plus a safety-first eval: an approval guard and planted-prompt screen cut risky wrong approvals from 26% down to 0 of 31 on held-out wording.",
+  recall:
+    "Hybrid RAG built from scratch (bge-small embeddings + hand-rolled BM25 lifted MRR 0.89 → 0.93) plus an L4 LoRA-distilled Qwen3 1.7B matching Qwen3 4B (17/20 vs 14/20 base) at 1.7B speed.",
+  redline:
+    "Local Windows writing checker (Ctrl+Alt+R) with personal style rules, local gec-t5_small grammar, and NLI meaning-flip detection — evaluated honestly against Harper and LanguageTool (0.52 F0.5 native tie, 0.74 CoNLL-14).",
+  mindwatch:
+    "Reads every save in my 3,075-item mymind archive, scores it against my goals, watches the best videos, and evaluates itself on blind stratified hand labels: 64% → 80% agreement at 99% precision.",
+};
 ---
 
 {
@@ -12,17 +40,18 @@ const span = (i: number) => (i === 0 ? "md:col-span-2" : "md:col-span-1");
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
         <div>
           <p class="font-mono text-sm accent">Selected work</p>
-          <h2 class="mt-2 text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-gray-900">
+          <h2 class="mt-2 text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-ink">
             Things I've shipped
           </h2>
         </div>
+
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {filters.map((f, i) => (
             <button
               type="button"
               data-filter={f}
               aria-pressed={i === 0 ? "true" : "false"}
-              class="chip px-4 py-2 rounded-full text-sm font-medium border border-gray-300 text-gray-700 hover:border-gray-900 transition-colors"
+              class="chip px-4 py-2 rounded-full text-sm font-medium border border-[var(--border-strong)] text-ink-2 hover:border-[var(--ink)] hover:text-ink transition-colors cursor-pointer"
             >
               {f}
             </button>
@@ -30,82 +59,383 @@ const span = (i: number) => (i === 0 ? "md:col-span-2" : "md:col-span-1");
         </div>
       </div>
 
-      <div id="grid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Clean, bold original-style bento grid (zero badges over images, zero traffic-light dots, zero KPI box clutter) -->
+      <div id="grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
         {projects.map((p, i) => (
-          <a
-            href={p.link}
-            id={p.name.toLowerCase().split(" ")[0]}
-            target="_blank"
-            rel="noopener noreferrer"
+          <article
+            id={p.id}
             data-cats={(p.category ?? []).join(",")}
-            class={`card group relative flex flex-col rounded-3xl border border-gray-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-900/10 hover:border-gray-300 reveal ${span(i)}`}
+            data-default-span={defaultSpan(i)}
+            data-project-card={p.id}
+            class={`card group relative flex flex-col rounded-3xl border border-line bg-[var(--surface)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-900/10 dark:hover:shadow-black/50 hover:border-[var(--border-strong)] reveal cursor-pointer ${defaultSpan(i)}`}
           >
-            {p.image && (
-              <div class="overflow-hidden bg-gray-100 aspect-[16/9]">
+            {p.image ? (
+              <div class="overflow-hidden bg-gray-950 h-56 sm:h-60 shrink-0">
                 <img
                   src={p.image}
-                  alt={`${p.name} screenshot`}
-                  loading="lazy"
-                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  alt={p.imageAlt ?? `${p.name} screenshot`}
+                  decoding="async"
+                  class={`w-full h-full object-cover ${p.causticaArt ? "object-center" : "object-top"} transition-transform duration-500 group-hover:scale-[1.03]`}
                 />
               </div>
-            )}
-            {p.terminal && (
-              <pre class="bg-gray-950 text-gray-300 text-[11px] sm:text-[13px] leading-relaxed p-5 sm:p-7 font-mono whitespace-pre-wrap overflow-hidden">{p.terminal}</pre>
-            )}
-            {!p.image && !p.terminal && (
-              <div class="aspect-[16/9] md:aspect-auto md:flex-1 min-h-40 bg-gradient-to-br from-gray-900 to-gray-700 p-6 flex items-end">
-                <span class="font-mono text-gray-300 text-sm">{p.name}.py · evals</span>
+            ) : (
+              <div class="shrink-0 overflow-hidden border-b border-white/5">
+                <ProjectVisual id={p.id} />
               </div>
             )}
-            <div class="p-6 sm:p-7 flex flex-col gap-3 flex-1">
+
+            <div class="p-6 sm:p-7 flex flex-col gap-3.5 flex-1">
               <div class="flex items-start justify-between gap-4">
-                <h3 class="text-xl sm:text-2xl font-semibold text-gray-900">{p.name}</h3>
-                <span class="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-gray-900 text-white transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">↗</span>
+                <h3 class="text-xl sm:text-2xl font-semibold text-ink">{p.name}</h3>
+                <div class="flex items-center gap-2 shrink-0">
+                  {p.demoUrl && (
+                    <a
+                      href={p.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-stop-modal
+                      class="px-3.5 py-1.5 rounded-full text-xs font-medium text-white accent-bg transition-colors whitespace-nowrap"
+                    >
+                      Live sandbox ↗
+                    </a>
+                  )}
+                  {p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-stop-modal
+                      aria-label={`Open ${p.name} on GitHub`}
+                      class="w-9 h-9 grid place-items-center rounded-full bg-[var(--ink)] text-[var(--bg)] transition-transform duration-300 group-hover:rotate-45"
+                    >
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
-              <p class="text-gray-600 leading-relaxed">{p.description}</p>
-              <div class="mt-auto pt-2 flex flex-wrap gap-1.5">
-                {p.skills.map((s) => (
-                  <span class="px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 text-xs font-medium">{s}</span>
-                ))}
+
+              <p class="text-ink-2 leading-relaxed text-[15px] sm:text-base">
+                {cardCopy[p.id] ?? p.description}
+              </p>
+
+              <div class="mt-auto pt-3 flex items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  {p.skills.slice(0, 4).map((s) => (
+                    <span class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] text-ink-2 text-xs font-medium">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  data-open-modal={p.id}
+                  class="shrink-0 font-mono text-xs accent hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Findings →
+                </button>
               </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
+
+      <!-- Compact secondary shelf: Huddle, Clicky for Windows, Loop -->
+      {secondary.length > 0 && (
+        <div class="mt-14 pt-10 border-t border-line reveal">
+          <div class="flex items-baseline justify-between gap-4">
+            <p class="font-mono text-xs sm:text-sm text-ink-3">Also shipped</p>
+            <a
+              href={siteConfig.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-xs accent hover:underline underline-offset-4"
+            >
+              All repos on GitHub ↗
+            </a>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {secondary.map((p) => (
+              <article
+                id={p.id}
+                data-project-card={p.id}
+                class="group flex flex-col rounded-3xl border border-line bg-[var(--surface)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 dark:hover:shadow-black/50 hover:border-[var(--border-strong)] cursor-pointer"
+              >
+                <div class="shrink-0 overflow-hidden">
+                  <ProjectVisual id={p.id} compact={true} />
+                </div>
+                <div class="p-6 flex flex-col gap-3 flex-1">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="text-lg sm:text-xl font-semibold text-ink">{p.name}</h3>
+                    {p.link && (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-stop-modal
+                        aria-label={`Open ${p.name} on GitHub`}
+                        class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[var(--ink)] text-[var(--bg)] text-sm transition-transform duration-300 group-hover:rotate-45"
+                      >
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-ink-2 leading-relaxed">{p.description}</p>
+                  <div class="mt-auto pt-2 flex flex-wrap gap-1.5">
+                    {p.skills.map((s) => (
+                      <span class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] text-ink-2 text-xs font-medium">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Deep-dive modal for findings, charts & honest limitations -->
+      <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+        <div class="modal-sheet rounded-3xl border border-line bg-[var(--surface)] text-ink shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)]">
+          <div class="flex items-start justify-between gap-4 px-6 sm:px-8 py-5 border-b border-line shrink-0">
+            <div class="min-w-0">
+              <p id="modal-meta" class="font-mono text-xs text-ink-3"></p>
+              <h3 id="modal-title" class="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-ink"></h3>
+              <p id="modal-tagline" class="mt-0.5 text-sm sm:text-base accent font-medium"></p>
+            </div>
+            <button
+              id="modal-close"
+              type="button"
+              aria-label="Close modal"
+              class="w-9 h-9 grid place-items-center rounded-full border border-line bg-[var(--surface-2)] text-ink hover:border-[var(--ink)] transition-colors shrink-0 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div id="modal-body" class="overflow-y-auto px-6 sm:px-8 py-6 space-y-6"></div>
+
+          <div
+            id="modal-footer"
+            class="px-6 sm:px-8 py-4 border-t border-line bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-3 shrink-0"
+          >
+          </div>
+        </div>
+      </dialog>
     </section>
   )
 }
 
-<script>
-  const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
-  const cards = document.querySelectorAll<HTMLElement>("#grid .card");
+<script define:vars={{ allProjects }}>
+  const chips = document.querySelectorAll(".chip");
+  const cards = Array.from(document.querySelectorAll("#grid .card"));
+
   chips.forEach((c) =>
     c.addEventListener("click", () => {
-      const f = c.dataset.filter!;
+      const f = c.dataset.filter;
       chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+
+      const visible = [];
       cards.forEach((card) => {
-        const show = f === "All" || card.dataset.cats!.split(",").includes(f);
+        const cats = (card.dataset.cats || "").split(",");
+        const show = f === "All" || cats.includes(f);
         card.classList.toggle("hidden", !show);
-        card.classList.toggle("md:col-span-2", false);
-        card.classList.toggle("md:col-span-1", true);
+        card.classList.remove("lg:col-span-2", "lg:col-span-3", "lg:col-span-6");
+        if (show) visible.push(card);
       });
+
       if (f === "All") {
-        cards.forEach((card, i) => {
-          if (i === 0) {
-            card.classList.remove("md:col-span-1");
-            card.classList.add("md:col-span-2");
-          }
+        cards.forEach((card) => card.classList.add(card.dataset.defaultSpan || "lg:col-span-2"));
+      } else {
+        const n = visible.length;
+        visible.forEach((card, idx) => {
+          if (n === 1) card.classList.add("lg:col-span-6");
+          else if (n === 2 || n === 4) card.classList.add("lg:col-span-3");
+          else if (n === 3 || n === 6) card.classList.add("lg:col-span-2");
+          else if (n === 5) card.classList.add(idx < 2 ? "lg:col-span-3" : "lg:col-span-2");
+          else card.classList.add("lg:col-span-2");
         });
       }
     })
   );
+
+  const modal = document.getElementById("project-modal");
+  const modalMeta = document.getElementById("modal-meta");
+  const modalTitle = document.getElementById("modal-title");
+  const modalTagline = document.getElementById("modal-tagline");
+  const modalBody = document.getElementById("modal-body");
+  const modalFooter = document.getElementById("modal-footer");
+  const modalClose = document.getElementById("modal-close");
+
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const projectMap = new Map(allProjects.map((p) => [p.id, p]));
+
+  function openProjectModal(id) {
+    const p = projectMap.get(id);
+    if (!p || !modal) return;
+
+    modalMeta.textContent = `${p.date} · ${(p.category || []).join(" / ")}`;
+    modalTitle.textContent = p.name;
+    modalTagline.textContent = p.tagline;
+
+    const parts = [];
+
+    if (p.image) {
+      parts.push(`
+        <div class="rounded-2xl overflow-hidden border border-line bg-gray-950">
+          <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" class="w-full h-auto max-h-[24rem] object-contain mx-auto block" />
+        </div>
+      `);
+    } else if (p.terminal) {
+      parts.push(`
+        <pre class="code-scroll rounded-2xl bg-gray-950 text-gray-200 p-5 text-xs sm:text-[13px] leading-relaxed font-mono overflow-x-auto whitespace-pre">${esc(`$ ${p.terminalTitle || p.name}\n\n${p.terminal}`)}</pre>
+      `);
+    }
+
+    parts.push(`<p class="text-base text-ink-2 leading-relaxed">${esc(p.description)}</p>`);
+
+    if (p.architecture) {
+      parts.push(`
+        <div class="rounded-2xl border border-line bg-[var(--bg-subtle)] p-4 sm:p-5">
+          <p class="font-mono text-xs text-ink-3">Architecture</p>
+          <p class="mt-2 text-sm text-ink leading-relaxed font-mono">${esc(p.architecture)}</p>
+        </div>
+      `);
+    }
+
+    if (p.findings && p.findings.length) {
+      parts.push(`
+        <div>
+          <p class="font-mono text-xs accent">Key findings</p>
+          <ul class="mt-3 space-y-2.5">
+            ${p.findings
+              .map(
+                (f) => `
+              <li class="flex gap-3 text-sm sm:text-[15px] text-ink-2 leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full accent-bg shrink-0"></span>
+                <span>${esc(f)}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `);
+    }
+
+    if (p.charts && p.charts.length) {
+      parts.push(`
+        <div>
+          <p class="font-mono text-xs text-ink-3">Benchmark charts</p>
+          <div class="mt-3 grid grid-cols-1 ${p.charts.length > 1 ? "md:grid-cols-2" : ""} gap-4">
+            ${p.charts
+              .map(
+                (ch) => `
+              <figure class="rounded-2xl border border-line bg-white overflow-hidden">
+                <img src="${esc(ch.src)}" alt="${esc(ch.alt)}" class="w-full h-auto block" />
+                <figcaption class="px-3.5 py-2.5 text-xs text-gray-600 border-t border-gray-200 bg-gray-50">${esc(ch.caption)}</figcaption>
+              </figure>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `);
+    }
+
+    if (p.limitations && p.limitations.length) {
+      parts.push(`
+        <div class="pt-4 border-t border-line">
+          <p class="font-mono text-xs text-ink-3">Honest limitations</p>
+          <ul class="mt-2.5 space-y-2">
+            ${p.limitations
+              .map(
+                (l) => `
+              <li class="flex gap-3 text-sm text-ink-2 leading-relaxed">
+                <span class="text-ink-3 shrink-0">—</span>
+                <span>${esc(l)}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `);
+    }
+
+    modalBody.innerHTML = parts.join("");
+
+    const skillChips = (p.skills || [])
+      .map(
+        (s) =>
+          `<span class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] text-ink-2 text-xs font-medium">${esc(s)}</span>`
+      )
+      .join("");
+
+    const actions = [];
+    if (p.demoUrl) {
+      actions.push(
+        `<a href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-sm font-medium text-white accent-bg transition-colors whitespace-nowrap">${esc(p.demoLabel || "Launch live sandbox")} ↗</a>`
+      );
+    }
+    if (p.arenaLink) {
+      actions.push(
+        `<button type="button" data-jump-arena class="px-4 py-2 rounded-full text-sm font-medium text-white accent-bg transition-colors whitespace-nowrap cursor-pointer">Try Checkpoint Explorer ↓</button>`
+      );
+    }
+    if (p.link) {
+      actions.push(
+        `<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-sm font-medium border border-[var(--border-strong)] bg-[var(--surface)] text-ink hover:border-[var(--ink)] transition-colors whitespace-nowrap">View on GitHub ↗</a>`
+      );
+    }
+
+    modalFooter.innerHTML = `
+      <div class="flex flex-wrap gap-1.5">${skillChips}</div>
+      <div class="flex flex-wrap items-center gap-2">${actions.join("")}</div>
+    `;
+
+    modalFooter.querySelector("[data-jump-arena]")?.addEventListener("click", () => {
+      modal.close();
+      document.getElementById("arena")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    modal.showModal();
+    modalBody.scrollTop = 0;
+  }
+
+  window.__openProjectModal = openProjectModal;
+
+  document.querySelectorAll("[data-project-card]").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target && e.target.closest("[data-stop-modal]")) return;
+      openProjectModal(card.dataset.projectCard);
+    });
+  });
+
+  document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openProjectModal(btn.dataset.openModal);
+    });
+  });
+
+  modalClose?.addEventListener("click", () => modal?.close());
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
 </script>
 
 <style>
   .chip[aria-pressed="true"] {
-    background: #111827;
-    color: #fff;
-    border-color: #111827;
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+    border-color: var(--ink) !important;
   }
 </style>

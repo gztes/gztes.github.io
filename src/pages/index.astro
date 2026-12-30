@@ -3,6 +3,8 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
+import DeriveExplorer from "../components/DeriveExplorer.astro";
+import Ventures from "../components/Ventures.astro";
 import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
 import Contact from "../components/Contact.astro";
@@ -11,7 +13,7 @@ import { siteConfig } from "../config";
 import "../styles/global.css";
 ---
 
-<html lang="en" style={`--accent: ${siteConfig.accentColor}`}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,7 +21,10 @@ import "../styles/global.css";
     <meta name="description" content={siteConfig.description} />
     <meta property="og:title" content={siteConfig.name} />
     <meta property="og:description" content={siteConfig.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gztes.github.io" />
     <meta property="og:image" content="https://gztes.github.io/img/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,13 +32,25 @@ import "../styles/global.css";
       rel="stylesheet"
     />
     <title>{siteConfig.name}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch {}
+      })();
+    </script>
   </head>
-  <body class="bg-white text-gray-900">
+  <body class="bg-[var(--bg)] text-ink">
     <Header />
     <main>
       <Hero />
       <About />
       <Projects />
+      <DeriveExplorer />
+      <Ventures />
       <Experience />
       <Education />
       <Contact />

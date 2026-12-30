@@ -1,38 +1,135 @@
 ---
 import { siteConfig } from "../config";
+
 const nav = [
   ["About", "#about"],
   ["Work", "#projects"],
+  ["Ventures", "#ventures"],
   ["Experience", "#experience"],
   ["Education", "#education"],
 ];
 ---
 
-<header id="header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+<header
+  id="header"
+  class="fixed top-0 inset-x-0 z-50 bg-[var(--header-bg)] backdrop-blur-xl transition-colors duration-200 border-b border-transparent"
+>
   <nav class="mx-auto flex items-center justify-between gap-4 px-6 sm:px-12 md:px-16 lg:px-24 py-4">
-    <a href="#hero" class="font-semibold tracking-tight text-gray-900">{siteConfig.name}</a>
-    <ul class="hidden md:flex items-center gap-1 rounded-full border border-gray-200/80 bg-white/70 backdrop-blur px-1.5 py-1.5">
+    <a href="#hero" class="font-semibold tracking-tight text-ink shrink-0">
+      {siteConfig.name}
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-1 rounded-full border border-line bg-[var(--pill-bg)] px-1.5 py-1.5 shadow-xs">
       {
         nav.map(([label, href]) => (
           <li>
-            <a href={href} data-nav={href.slice(1)} class="navlink block px-4 py-1.5 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-colors">
+            <a
+              href={href}
+              data-nav={href.slice(1)}
+              class="navlink block px-4 py-1.5 rounded-full text-sm text-ink-2 hover:text-ink transition-colors"
+            >
               {label}
             </a>
           </li>
         ))
       }
     </ul>
-    <a href="#contact" class="px-4 py-2 rounded-full text-sm font-medium text-white accent-bg hover:opacity-90 transition-opacity">
-      Contact
-    </a>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        class="w-9 h-9 grid place-items-center rounded-full border border-line bg-[var(--pill-bg)] text-ink-2 hover:text-ink hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <a
+        href={siteConfig.cvUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium border border-line bg-[var(--pill-bg)] text-ink hover:border-[var(--ink)] transition-colors whitespace-nowrap"
+      >
+        CV ↓
+      </a>
+
+      <a
+        href="#contact"
+        class="px-4 py-2 rounded-full text-sm font-medium text-white accent-bg transition-colors whitespace-nowrap"
+      >
+        Contact
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden w-9 h-9 grid place-items-center rounded-full border border-line bg-[var(--pill-bg)] text-ink cursor-pointer"
+      >
+        <svg id="menu-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg id="menu-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
   </nav>
+
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden border-t border-line bg-[var(--header-bg)] backdrop-blur-xl px-6 py-4"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        nav.map(([label, href]) => (
+          <li>
+            <a
+              href={href}
+              class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-ink-2 hover:text-ink hover:bg-[var(--surface-2)] transition-colors"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2 mt-1 border-t border-line flex items-center gap-2">
+        <a
+          href={siteConfig.cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 text-center px-4 py-2.5 rounded-full text-sm font-medium border border-line bg-[var(--surface)] text-ink"
+        >
+          Download CV ↓
+        </a>
+        <a
+          href="/caustica/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 text-center px-4 py-2.5 rounded-full text-sm font-medium text-white accent-bg"
+        >
+          Caustica ↗
+        </a>
+      </li>
+    </ul>
+  </div>
 </header>
 
 <script>
   const header = document.getElementById("header")!;
-  const onScroll = () => header.classList.toggle("scrolled", scrollY > 24);
+  const onScroll = () => header.classList.toggle("scrolled", scrollY > 16);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
   const links = document.querySelectorAll<HTMLAnchorElement>(".navlink");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -41,23 +138,51 @@ const nav = [
           if (!e.isIntersecting) return;
           links.forEach((l) => l.classList.toggle("active", l.dataset.nav === e.target.id));
         }),
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-42% 0px -50% 0px" }
     );
-    ["about", "projects", "experience", "education"].forEach((id) => {
+    ["hero", "about", "projects", "arena", "ventures", "experience", "education"].forEach((id) => {
       const s = document.getElementById(id);
       if (s) io.observe(s);
     });
   }
+
+  const toggleBtn = document.getElementById("theme-toggle");
+  const syncLabel = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    toggleBtn?.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  syncLabel();
+  toggleBtn?.addEventListener("click", () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {}
+    syncLabel();
+  });
+
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("menu-open");
+  const iconClose = document.getElementById("menu-close");
+  const setOpen = (open: boolean) => {
+    mobileMenu?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+  };
+  menuBtn?.addEventListener("click", () => setOpen(Boolean(mobileMenu?.classList.contains("hidden"))));
+  document.querySelectorAll(".mobile-nav-link").forEach((a) =>
+    a.addEventListener("click", () => setOpen(false))
+  );
 </script>
 
 <style>
-  .scrolled {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+  #header.scrolled {
+    border-color: var(--border);
   }
   .navlink.active {
-    background: #111827;
-    color: #fff;
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+    font-weight: 500;
   }
 </style>
