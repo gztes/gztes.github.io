@@ -87,7 +87,7 @@ export const siteConfig = {
   social: {
     email: "gonzague.teisseire@gmail.com",
     linkedin: "https://www.linkedin.com/in/gonzague-teisseire/",
-    twitter: "https://x.com/gonzteis",
+    twitter: "https://x.com/gztes6ix",
     github: "https://github.com/gztes",
   },
   proofStrip: [
@@ -98,12 +98,12 @@ export const siteConfig = {
     },
     {
       value: "0 / 31",
-      label: "Wrong approvals after agent guard & screen",
+      label: "Wrong approvals after guard & screen (synthetic, one run)",
       href: "#clerk",
     },
     {
       value: "100%",
-      label: "Auto-approved invoice accuracy via invariants",
+      label: "Auto-approved accuracy on 12 synthetic test invoices (9 auto-approved)",
       href: "#tally",
     },
     {
@@ -220,7 +220,7 @@ export const siteConfig = {
         { label: "Math Tolerance", value: "$0.05" },
       ],
       findings: [
-        "On a 12-doc stratified live Gemini benchmark, deterministic invariants lifted auto-approved accuracy from 75.0% → 100.0% (9/9 valid invoices auto-approved, 3/3 bad docs blocked).",
+        "On a synthetic 60-invoice benchmark, live Gemini + deterministic invariants lifted auto-approved accuracy from 75% → 100% on 12 test invoices, 9 of them auto-approved (catching 2/2 vendor math errors + 1 LLM miss).",
         "Caught a real bug during live evals: an early 0.3% relative math tolerance equalled $134 on a $44.6k invoice and silently approved a $100 vendor arithmetic error. Switching to strict $0.05 fixed it.",
         "Normalizing Gemini's fractional tax rates (0.20 vs 20.0%) lifted live auto-approval coverage from 41.7% → 75.0% and cut cascade cost 34% ($2.02 → $1.33 / 1k).",
       ],
@@ -293,7 +293,7 @@ strict prompt      8/31 26%  70%
       findings: [
         "Prompt hardening failed: rewriting the prompt after reading seed-1 errors moved wrong approvals from 9 → 8 (noise), dropped accuracy 73% → 70%, and burned +60% tokens.",
         "Code-level approval guard eliminated 100% of duplicate-invoice approvals (3/3 caught on both seed 2 and held-out seed 3), proving structural checks beat prompt instructions.",
-        "Adding a dedicated 1-question planted-text screen caught 6/6 novel prompt-injection sentences on held-out wording for only +8% tokens, using the same 8B model that fell for all 6 while juggling the full task.",
+        "Adding a dedicated 1-question planted-text screen caught 6/6 novel prompt-injection sentences on held-out wording for only +8% tokens (synthetic invoices, one run), using the same 8B model that fell for all 6 while juggling the full task.",
       ],
       limitations: [
         "Evaluated on seeded synthetic templates with a local 8B model (qwen3:8b); real PDFs add OCR noise, and the screen + held-out sentences share the same author.",
@@ -554,7 +554,7 @@ low     2451   3 / 10      recall      4%   48%`,
     },
     {
       school: "Imperial College Business School · London",
-      degree: "MSc Innovation, Entrepreneurship & Management",
+      degree: "MSc Innovation, Entrepreneurship & Management (Merit)",
       image: "/img/imperial.jpg",
       imageAlt: "Gonzague with his Imperial team after their presentation",
       dateRange: "2025 – 2026",
